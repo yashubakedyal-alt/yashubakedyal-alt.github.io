@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftKit 2.0 — Free Daily Utility, Image, PDF & Viral Tools</title>
+  <meta name="description" content="Free zero-lag daily utility hub: Exam KB Image Compressor, Image to PDF, QR Code Generator, Fancy Font & Bio, Hashtags & Hooks, Age, EMI, SIP, CGPA & Split Bill Calculators." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['DM Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --card-bg: #111827;
+      --border-col: rgba(148, 163, 184, 0.16);
+    }
+    html:not(.dark) {
+      --bg-main: #f8fafc;
+      --card-bg: #ffffff;
+      --border-col: rgba(15, 23, 42, 0.1);
+    }
+    body {
+      background-color: var(--bg-main);
+      font-family: 'DM Sans', sans-serif;
+      background-image:
+        radial-gradient(at 12% 8%, rgba(99, 102, 241, 0.14) 0px, transparent 42%),
+        radial-gradient(at 88% 12%, rgba(16, 185, 129, 0.11) 0px, transparent 40%);
+    }
+    .tool-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-col);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(99, 102, 241, 0.55);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7309588600605215" crossorigin="anonymous"></script>
+</head>
+<body class="text-slate-900 dark:text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+  <!-- Ultra-Compact Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#090d16]/90 border-b border-slate-200/80 dark:border-slate-800/80 px-3 py-2">
+    <div class="max-w-6xl mx-auto flex items-center gap-2">
+      <a href="#" class="flex items-center gap-2 shrink-0">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-display font-bold text-sm">
+          SK
+        </div>
+        <div class="leading-tight hidden sm:block">
+          <div class="font-display font-bold text-sm tracking-tight">SwiftKit <span class="text-indigo-500">2.0</span></div>
+          <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">Zero-Lag Daily Suite</div>
+        </div>
+      </a>
+
+      <!-- Instant Search -->
+      <div class="relative flex-1 max-w-md mx-auto">
+        <input id="searchInput" type="text" placeholder="Search tools (e.g., KB, PDF, EMI, Bio)... [ / ]"
+          class="w-full text-xs sm:text-sm pl-8 pr-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-indigo-500" />
+        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="togglePlaybook()" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25">
+          🚀 Growth
+        </button>
+        <button onclick="shareSite()" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500">
+          Share
+        </button>
+        <button id="themeBtn" onclick="toggleTheme()" title="Toggle Theme" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs flex items-center justify-center">
+          ☀️
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Category Filter Bar -->
+    <div class="max-w-6xl mx-auto mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <button data-cat="all" class="cat-pill active px-2.5 py-1 rounded-full text-[11px] font-medium bg-indigo-600 text-white shrink-0">All (10)</button>
+      <button data-cat="image" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 shrink-0">🖼️ Image & PDF</button>
+      <button data-cat="social" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 shrink-0">✨ Social & Text</button>
+      <button data-cat="calc" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 shrink-0">🧮 Calculators</button>
+      <button data-cat="viral" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 shrink-0">🎴 Viral Card</button>
+    </div>
+  </header>
+
+  <!-- Main Compact Content -->
+  <main class="max-w-6xl w-full mx-auto px-3 py-3 flex-1">
+    <!-- Collapsible Growth & Distribution Playbook -->
+    <section id="playbookPanel" class="hidden mb-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="font-display font-bold text-amber-600 dark:text-amber-400">📈 Viral Growth & Distribution Playbook</span>
+        <button onclick="togglePlaybook()" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-2 text-slate-700 dark:text-slate-300">
+        <div class="p-2 rounded-lg bg-white/60 dark:bg-slate-900/70">
+          <strong class="block text-indigo-500">1. 1 Tool = 1 Problem</strong>
+          Exam/Form KB compressor ko student & Sarkari form WhatsApp/Telegram groups mein direct link ke saath share karein.
+        </div>
+        <div class="p-2 rounded-lg bg-white/60 dark:bg-slate-900/70">
+          <strong class="block text-emerald-500">2. Result Share Loops</strong>
+          Har tool ke neeche pre-filled WhatsApp share aur downloadable Viral Card hai taaki users apna score/result status par lagayein.
+        </div>
+        <div class="p-2 rounded-lg bg-white/60 dark:bg-slate-900/70">
+          <strong class="block text-amber-500">3. Zero-Friction Speed</strong>
+          No login, no popup walls—mobile par 1 second mein load hokar turant result deta hai.
+        </div>
+      </div>
+    </section>
+
+    <!-- Ad-Ready Compact Banner Slot -->
+    <div id="adBannerSlot" class="mb-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-900/40 px-3 py-2 flex items-center justify-between text-[11px] text-slate-500">
+      <span>📢 <strong>Ad Space Ready</strong> — Paste Google AdSense / Banner script inside <code>#adBannerSlot</code></span>
+      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">728×90 / Responsive</span>
+    </div>
+
+    <!-- Dense 2x5 / 5x2 Above-the-Fold Bento Grid -->
+    <div id="toolsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
+  </main>
+
+  <!-- Compact Footer with Contact Email -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 px-3 py-2.5 text-[11px] text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-semibold text-slate-700 dark:text-slate-200">SwiftKit 2.0</span>
+        <span>• 100% Free & Browser-Based</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span>Contact:</span>
+        <a href="mailto:yashubakedyal@gmail.com" class="font-mono text-indigo-500 hover:underline">yashubakedyal@gmail.com</a>
+        <button onclick="copyText('yashubakedyal@gmail.com', this)" class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition text-[10px]">
+          Copy
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Instant Tool Workspace Modal -->
+  <div id="toolModal" class="fixed inset-0 z-50 hidden bg-black/70 p-2 sm:p-4 flex items-center justify-center">
+    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="modalIcon" class="text-xl"></span>
+          <div>
+            <h2 id="modalTitle" class="font-display font-bold text-base leading-tight"></h2>
+            <p id="modalDesc" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
+          </div>
+        </div>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500 hover:text-white text-sm">✕</button>
+      </div>
+
+      <div id="modalBody" class="p-4 overflow-y-auto space-y-3 text-sm flex-1"></div>
+
+      <!-- Modal Ad Slot -->
+      <div id="modalAdSlot" class="px-4 py-1.5 bg-slate-50 dark:bg-slate-900/90 border-t border-slate-200 dark:border-slate-800 text-[10px] text-slate-400 flex items-center justify-between">
+        <span>Sponsored / AdSense Slot (<code>#modalAdSlot</code>)</span>
+        <span class="font-mono">Responsive Banner</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOOLS = [
+      { id: 'kb-compress', cat: 'image', icon: '🗜️', badge: 'EXAM/FORM', title: 'KB Image Compressor', desc: 'Reduce JPG/PNG to exact 20KB, 50KB or 100KB for exam forms.', accent: 'from-indigo-500 to-blue-500' },
+      { id: 'img-pdf', cat: 'image', icon: '📄', badge: 'PDF & IMG', title: 'Image to PDF & Convert', desc: 'Merge photos into PDF or convert JPG, PNG & WebP.', accent: 'from-emerald-500 to-teal-500' },
+      { id: 'qr-gen', cat: 'image', icon: '📱', badge: 'INSTANT QR', title: 'QR Code Generator', desc: 'Create downloadable QR codes for links, UPI or Wi-Fi.', accent: 'from-violet-500 to-purple-500' },
+      { id: 'fancy-bio', cat: 'social', icon: '✨', badge: 'IG / WA', title: 'Fancy Font & Bio', desc: 'Stylish Instagram & WhatsApp fonts + ready bios.', accent: 'from-pink-500 to-rose-500' },
+      { id: 'hooks-tags', cat: 'social', icon: '🔥', badge: 'REELS', title: 'Hashtags & Hook Ideas', desc: 'Viral Reels/Shorts hooks and niche hashtag generator.', accent: 'from-amber-500 to-orange-500' },
+      { id: 'word-count', cat: 'social', icon: '📝', badge: 'TEXT', title: 'Word & Char Counter', desc: 'Live words, characters, sentences & reading time.', accent: 'from-cyan-500 to-sky-500' },
+      { id: 'age-calc', cat: 'calc', icon: '🎂', badge: 'EXACT AGE', title: 'Age Calculator', desc: 'Exact years, months, days & next birthday countdown.', accent: 'from-fuchsia-500 to-pink-500' },
+      { id: 'emi-sip', cat: 'calc', icon: '💰', badge: 'FINANCE', title: 'EMI & SIP Calculator', desc: 'Monthly loan EMI and mutual fund SIP wealth planner.', accent: 'from-emerald-500 to-green-600' },
+      { id: 'cgpa-split', cat: 'calc', icon: '🎓', badge: 'STUDENT', title: 'CGPA % & Split Bill', desc: 'Convert CGPA to Percentage or split group bills easily.', accent: 'from-indigo-500 to-cyan-500' },
+      { id: 'viral-card', cat: 'viral', icon: '🎴', badge: 'STATUS PNG', title: 'Viral Result Card', desc: 'Generate a shareable PNG card for WhatsApp/IG Story.', accent: 'from-amber-500 to-rose-500' }
+    ];
+
+    let activeCat = 'all';
+    let searchTerm = '';
+    let debounceTimer = null;
+
+    function renderGrid() {
+      const grid = document.getElementById('toolsGrid');
+      const filtered = TOOLS.filter(t => {
+        const matchCat = activeCat === 'all' || t.cat === activeCat;
+        const q = searchTerm.toLowerCase();
+        const matchQ = !q || t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.badge.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = filtered.map(t => `
+        <button onclick="openTool('${t.id}')" class="tool-card relative overflow-hidden rounded-xl p-2.5 text-left h-[82px] flex flex-col justify-between group">
+          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${t.accent}"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-lg leading-none">${t.icon}</span>
+            <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${t.badge}</span>
+          </div>
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-display font-semibold text-xs sm:text-[13px] truncate group-hover:text-indigo-400">${t.title}</span>
+            <span class="text-slate-400 text-xs group-hover:translate-x-0.5 transition-transform">→</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    document.querySelectorAll('.cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-pill').forEach(b => {
+          b.classList.remove('active', 'bg-indigo-600', 'text-white');
+          b.classList.add('bg-slate-100', 'dark:bg-slate-800/80', 'text-slate-600', 'dark:text-slate-300');
+        });
+        btn.classList.add('active', 'bg-indigo-600', 'text-white');
+        btn.classList.remove('bg-slate-100', 'dark:bg-slate-800/80', 'text-slate-600', 'dark:text-slate-300');
+        activeCat = btn.dataset.cat;
+        renderGrid();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        searchTerm = e.target.value.trim();
+        renderGrid();
+      }, 120);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      } else if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      document.getElementById('themeBtn').textContent = html.classList.contains('dark') ? '☀️' : '🌙';
+    }
+
+    function togglePlaybook() {
+      document.getElementById('playbookPanel').classList.toggle('hidden');
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text);
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = orig, 1200);
+      }
+    }
+
+    function whatsappShare(text) {
+      const url = `https://wa.me/?text=${encodeURIComponent(text + '\nTry free: ' + window.location.href)}`;
+      window.open(url, '_blank');
+    }
+
+    function shareSite() {
+      whatsappShare('🚀 Check out SwiftKit 2.0 — Free KB Image Compressor, Image to PDF, EMI, Bio & Daily Tools!');
+    }
+
+    function shareBar(getTextFn) {
+      return `
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+          <button onclick="copyText((${getTextFn})(), this)" class="flex-1 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white font-medium text-xs transition">📋 Copy Result</button>
+          <button onclick="whatsappShare((${getTextFn})())" class="flex-1 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs transition">💬 Share on WhatsApp</button>
+        </div>`;
+    }
+
+    function closeModal() {
+      document.getElementById('toolModal').classList.add('hidden');
+      document.getElementById('modalBody').innerHTML = '';
+    }
+
+    function openTool(id) {
+      const tool = TOOLS.find(t => t.id === id);
+      document.getElementById('modalIcon').textContent = tool.icon;
+      document.getElementById('modalTitle').textContent = tool.title;
+      document.getElementById('modalDesc').textContent = tool.desc;
+      const body = document.getElementById('modalBody');
+
+      if (id === 'kb-compress') {
+        body.innerHTML = `
+          <input type="file" id="kbFile" accept="image/*" class="w-full text-xs p-2 rounded-lg border border-slate-300 dark:border-slate-700" />
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-xs text-slate-400">Target Max Size (KB)</label>
+              <input type="number" id="kbTarget" value="50" min="5" max="2000" class="w-full mt-1 p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-700 font-mono text-xs" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">Quick Presets</label>
+              <div class="flex gap-1 mt-1">
+                <button onclick="document.getElementById('kbTarget').value=20;runKbCompress()" class="flex-1 py-2 rounded bg-slate-800 text-xs font-mono">20KB</button>
+                <button onclick="document.getElementById('kbTarget').value=50;runKbCompress()" class="flex-1 py-2 rounded bg-slate-800 text-xs font-mono">50KB</button>
+                <button onclick="document.getElementById('kbTarget').value=100;runKbCompress()" class="flex-1 py-2 rounded bg-slate-800 text-xs font-mono">100KB</button>
+              </div>
+            </div>
+          </div>
+          <button onclick="runKbCompress()" class="w-full py-2 rounded-lg bg-indigo-600 text-white font-semibold text-xs">Compress Image Now</button>
+          <div id="kbOut" class="text-xs text-center text-slate-400">Upload an image to compress to your exact KB target.</div>
+        `;
+        document.getElementById('kbFile').onchange = runKbCompress;
+      }
+
+      else if (id === 'img-pdf') {
+        body.innerHTML = `
+          <input type="file" id="pdfImgs" accept="image/*" multiple class="w-full text-xs p-2 rounded-lg border border-slate-300 dark:border-slate-700" />
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="makePdf()" class="py-2.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs">📄 Merge into PDF</button>
+            <button onclick="convertFormat()" class="py-2.5 rounded-lg bg-indigo-600 text-white font-semibold text-xs">🔄 Convert First to WebP/PNG</button>
+          </div>
+          <select id="fmtSelect" class="w-full p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-700 text-xs">
+            <option value="image/webp">Convert Format: WebP (Lightweight)</option>
+            <option value="image/png">Convert Format: PNG (Lossless)</option>
+            <option value="image/jpeg">Convert Format: JPG (Standard)</option>
+          </select>
+          <div id="pdfOut" class="text-xs text-slate-400">Select 1 or more images to create a PDF or convert format.</div>
+        `;
+      }
+
+      else if (id === 'qr-gen') {
+        body.innerHTML = `
+          <input id="qrInput" type="text" value="https://yashubakedyal-alt.github.io/smart-tools/" placeholder="Enter URL, UPI ID, or text..." class="w-full p-2.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-700 text-xs" />
+          <div class="flex justify-center p-4 bg-white rounded-xl" id="qrBox"></div>
+          <button onclick="downloadQR()" class="w-full py-2 rounded-lg bg-indigo-600 text-white font-semibold text-xs">⬇️ Download QR PNG</button>
+        `;
+        const render = () => {
+          const box = document.getElementById('qrBox');
+          box.innerHTML = '';
+          new QRCode(box, { text: document.getElementById('qrInput').value || 'SwiftKit', width: 160, height: 160 });
+        };
+        render();
+        document.getElementById('qrInput').oninput = render;
+      }
+
+      else if (id === 'fancy-bio') {
+        body.innerHTML = `
+          <input id="bioIn" type="text" value="Yash Raj | Creator & Builder" class="w-full p-2.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-700 text-xs" />
+          <div id="bioList" class="space-y-1.5"></div>
+        `;
+        const updateBio = () => {
+          const txt = document.getElementById('bioIn').value || 'SwiftKit';
+          const styles = [
+            `✨ ${txt.toUpperCase()} ✨`,
+            `⚡ ${txt.split('').join(' ')}`,
+            `『 ${txt} 』 🚀`,
+            `★彡 ${txt} 彡★`,
+            `🎯 Building daily | ${txt} 💻`
+          ];
+          document.getElementById('bioList').innerHTML = styles.map(s => `
+            <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 flex items-center justify-between gap-2">
+              <span class="text-xs truncate">${s}</span>
+              <button onclick="copyText('${s.replace(/'/g, "\'")}', this)" class="px-2 py-1 rounded bg-indigo-600 text-white text-[10px] shrink-0">Copy</button>
+            </div>
+          `).join('');
+        };
+        updateBio();
+        document.getElementById('bioIn').oninput = updateBio;
+      }
+
+      else if (id === 'hooks-tags') {
+        body.innerHTML = `
+          <select id="nicheSel" onchange="genHooks()" class="w-full p-2.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-700 text-xs">
+            <option value="study">📚 Study / Exams / Students</option>
+            <option value="tech">💻 Tech / AI / Websites</option>
+            <option value="finance">💰 Money / Finance / Side Hustle</option>
+            <option value="fitness">💪 Fitness / Motivation</option>
+          </select>
+          <div id="hookOut" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-xs space-y-2 whitespace-pre-line"></div>
+          ${shareBar("() => document.getElementById('hookOut').innerText")}
+        `;
+        genHooks();
+      }
+
+      else if (id === 'word-count') {
+        body.innerHTML = `
+          <textarea id="wcArea" rows="5" placeholder="Paste or type your caption, essay, or script here..." class="w-full p-2.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-700 text-xs"></textarea>
+          <div id="wcStats" class="grid grid-cols-3 gap-2 text-center font-mono"></div>
+        `;
+        const calcWC = () => {
+          const val = document.getElementById('wcArea').value;
+          const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+          const chars = val.length;
+          const readSec = Math.ceil((words / 200) * 60);
+          document.getElementById('wcStats').innerHTML = `
+            <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900"><div class="text-base font-bold text-indigo-500">${words}</div><div class="text-[10px] text-slate-400">Words</div></div>
+            <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900"><div class="text-base font-bold text-emerald-500">${chars}</div><div class="text-[10px] text-slate-400">Chars</div></div>
+            <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900"><div class="text-base font-bold text-amber-500">${readSec}s</div><div class="text-[10px] text-slate-400">Read Time</div></div>
+          `;
+        };
+        calcWC();
+        document.getElementById('wcArea').oninput = calcWC;
+      }
+
+      else if (id === 'age-calc') {
+        body.innerHTML = `
+          <label class="text-xs text-slate-400">Select Your Date of Birth</label>
+          <input id="dobInput" type="date" value="2002-04-12" class="w-full p-2.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-700 text-xs" />
+          <div id="ageOut" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-xs font-mono"></div>
+          ${shareBar("() => document.getElementById('ageOut').innerText")}
+        `;
+        const calcAge = () => {
+          const dob = new Date(document.getElementById('dobInput').value);
+          const now = new Date();
+          if (isNaN(dob)) return;
+          let years = now.getFullYear() - dob.getFullYear();
+          let months = now.getMonth() - dob.getMonth();
+          let days = now.getDate() - dob.getDate();
+          if (days < 0) { months--; days += 30; }
+          if (months < 0) { years--; months += 12; }
+          const totalDays = Math.floor((now - dob) / (1000 * 60 * 60 * 24));
+          document.getElementById('ageOut').innerText = `🎂 Exact Age: ${years} Years, ${months} Months, ${days} Days
+📅 Total Days Lived: ${totalDays.toLocaleString()} days`;
+        };
+        calcAge();
+        document.getElementById('dobInput').onchange = calcAge;
+      }
+
+      else if (id === 'emi-sip') {
+        body.innerHTML = `
+          <div class="grid grid-cols-3 gap-2">
+            <div><label class="text-[10px] text-slate-400">Amount (₹)</label><input id="finAmt" type="number" value="500000" class="w-full p-2 rounded bg-slate-100 dark:bg-slate-900 border border-slate-700 font-mono text-xs" /></div>
+            <div><label class="text-[10px] text-slate-400">Rate (% p.a)</label><input id="finRate" type="number" value="10" step="0.5" class="w-full p-2 rounded bg-slate-100 dark:bg-slate-900 border border-slate-700 font-mono text-xs" /></div>
+            <div><label class="text-[10px] text-slate-400">Years</label><input id="finYrs" type="number" value="5" class="w-full p-2 rounded bg-slate-100 dark:bg-slate-900 border border-slate-700 font-mono text-xs" /></div>
+          </div>
+          <div id="finOut" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-xs font-mono space-y-1"></div>
+          ${shareBar("() => document.getElementById('finOut').innerText")}
+        `;
+        const calcFin = () => {
+          const P = +document.getElementById('finAmt').value || 0;
+          const r = (+document.getElementById('finRate').value || 0) / 12 / 100;
+          const n = (+document.getElementById('finYrs').value || 1) * 12;
+          const emi = r ? (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : P / n;
+          const sipMonthly = Math.min(P, 25000);
+          const sipVal = r ? sipMonthly * ((Math.pow(1 + r, n) - 1) / r) * (1 + r) : sipMonthly * n;
+          document.getElementById('finOut').innerText = `🏦 Loan EMI (on ₹${P.toLocaleString()}): ₹${Math.round(emi).toLocaleString()}/month
+📈 SIP Future Value (₹${sipMonthly.toLocaleString()}/mo): ₹${Math.round(sipVal).toLocaleString()}`;
+        };
+        calcFin();
+        ['finAmt', 'finRate', 'finYrs'].forEach(k => document.getElementById(k).oninput = calcFin);
+      }
+
+      else if (id === 'cgpa-split') {
+        body.innerHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 space-y-1.5">
+              <div class="font-semibold text-xs text-indigo-400">🎓 CGPA to %</div>
+              <input id="cgpaIn" type="number" value="8.6" step="0.1" max="10" class="w-full p-1.5 rounded bg-slate-800 font-mono text-xs" />
+              <div id="cgpaRes" class="font-mono text-xs text-emerald-400"></div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 space-y-1.5">
+              <div class="font-semibold text-xs text-amber-400">🍕 Split Bill</div>
+              <div class="flex gap-1">
+                <input id="billAmt" type="number" value="1200" placeholder="₹" class="w-2/3 p-1.5 rounded bg-slate-800 font-mono text-xs" />
+                <input id="billPax" type="number" value="4" min="1" class="w-1/3 p-1.5 rounded bg-slate-800 font-mono text-xs" />
+              </div>
+              <div id="billRes" class="font-mono text-xs text-amber-400"></div>
+            </div>
+          </div>
+          ${shareBar("() => document.getElementById('cgpaRes').innerText + ' | ' + document.getElementById('billRes').innerText")}
+        `;
+        const upd = () => {
+          const c = +document.getElementById('cgpaIn').value || 0;
+          document.getElementById('cgpaRes').innerText = `Percentage: ${(c * 9.5).toFixed(2)}%`;
+          const b = +document.getElementById('billAmt').value || 0;
+          const p = Math.max(1, +document.getElementById('billPax').value || 1);
+          document.getElementById('billRes').innerText = `Per Person: ₹${(b / p).toFixed(0)} (${p} friends)`;
+        };
+        upd();
+        ['cgpaIn', 'billAmt', 'billPax'].forEach(k => document.getElementById(k).oninput = upd);
+      }
+
+      else if (id === 'viral-card') {
+        body.innerHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <input id="vcName" type="text" value="Yash Raj" placeholder="Your Name" class="p-2 rounded bg-slate-100 dark:bg-slate-900 border border-slate-700 text-xs" />
+            <input id="vcStat" type="text" value="Focus Score: 96% 🔥" placeholder="Highlight Stat" class="p-2 rounded bg-slate-100 dark:bg-slate-900 border border-slate-700 text-xs" />
+          </div>
+          <canvas id="vcCanvas" width="600" height="320" class="w-full rounded-xl border border-slate-700"></canvas>
+          <button onclick="downloadCard()" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-indigo-600 to-emerald-500 text-white font-semibold text-xs">⬇️ Download Viral Status PNG</button>
+        `;
+        const drawCard = () => {
+          const canvas = document.getElementById('vcCanvas');
+          const ctx = canvas.getContext('2d');
+          const grad = ctx.createLinearGradient(0, 0, 600, 320);
+          grad.addColorStop(0, '#1e1b4b');
+          grad.addColorStop(0.5, '#0f172a');
+          grad.addColorStop(1, '#064e3b');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 600, 320);
+          ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(18, 18, 564, 284);
+          ctx.fillStyle = '#a5b4fc';
+          ctx.font = 'bold 16px sans-serif';
+          ctx.fillText('SWIFTKIT 2.0 • VERIFIED CARD', 40, 60);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 36px sans-serif';
+          ctx.fillText(document.getElementById('vcName').value || 'Creator', 40, 140);
+          ctx.fillStyle = '#34d399';
+          ctx.font = 'bold 30px monospace';
+          ctx.fillText(document.getElementById('vcStat').value || '99% Productive', 40, 205);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '15px monospace';
+          ctx.fillText('yashubakedyal-alt.github.io/smart-tools', 40, 270);
+        };
+        drawCard();
+        ['vcName', 'vcStat'].forEach(k => document.getElementById(k).oninput = drawCard);
+      }
+
+      document.getElementById('toolModal').classList.remove('hidden');
+    }
+
+    function runKbCompress() {
+      const file = document.getElementById('kbFile').files[0];
+      const targetKB = +document.getElementById('kbTarget').value || 50;
+      const out = document.getElementById('kbOut');
+      if (!file) { out.textContent = '⚠️ Please choose an image first.'; return; }
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let scale = 1;
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        let q = 0.85, dataUrl = canvas.toDataURL('image/jpeg', q);
+        while (dataUrl.length * 0.75 / 1024 > targetKB && q > 0.1) {
+          q -= 0.08;
+          dataUrl = canvas.toDataURL('image/jpeg', q);
+        }
+        while (dataUrl.length * 0.75 / 1024 > targetKB && scale > 0.2) {
+          scale -= 0.15;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          dataUrl = canvas.toDataURL('image/jpeg', 0.6);
+        }
+        const finalKB = Math.round((dataUrl.length * 0.75) / 1024);
+        out.innerHTML = `<div class="p-2.5 rounded-lg bg-emerald-500/15 text-emerald-400">✅ Compressed: ${(file.size/1024).toFixed(1)}KB → <strong>${finalKB}KB</strong></div>
+          <a href="${dataUrl}" download="compressed-${finalKB}kb.jpg" class="inline-block mt-2 px-4 py-2 rounded-lg bg-emerald-600 text-white font-semibold">⬇️ Download ${finalKB}KB Image</a>`;
+      };
+      img.src = URL.createObjectURL(file);
+    }
+
+    async function makePdf() {
+      const files = document.getElementById('pdfImgs').files;
+      if (!files.length) return;
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF();
+      for (let i = 0; i < files.length; i++) {
+        const url = URL.createObjectURL(files[i]);
+        const img = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = url; });
+        if (i > 0) pdf.addPage();
+        const w = pdf.internal.pageSize.getWidth() - 20;
+        const h = (img.height * w) / img.width;
+        pdf.addImage(img, 'JPEG', 10, 10, w, Math.min(h, 270));
+      }
+      pdf.save('SwiftKit-Merged.pdf');
+      document.getElementById('pdfOut').textContent = `✅ Downloaded SwiftKit-Merged.pdf (${files.length} pages)!`;
+    }
+
+    function convertFormat() {
+      const file = document.getElementById('pdfImgs').files[0];
+      if (!file) return;
+      const mime = document.getElementById('fmtSelect').value;
+      const ext = mime.split('/')[1];
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = img.width; c.height = img.height;
+        c.getContext('2d').drawImage(img, 0, 0);
+        const link = document.createElement('a');
+        link.href = c.toDataURL(mime, 0.92);
+        link.download = `converted.${ext}`;
+        link.click();
+        document.getElementById('pdfOut').textContent = `✅ Converted & downloaded as .${ext}!`;
+      };
+      img.src = URL.createObjectURL(file);
+    }
+
+    function downloadQR() {
+      const img = document.querySelector('#qrBox img');
+      if (!img) return;
+      const a = document.createElement('a');
+      a.href = img.src;
+      a.download = 'SwiftKit-QR.png';
+      a.click();
+    }
+
+    function downloadCard() {
+      const c = document.getElementById('vcCanvas');
+      const a = document.createElement('a');
+      a.href = c.toDataURL('image/png');
+      a.download = 'SwiftKit-StatusCard.png';
+      a.click();
+    }
+
+    function genHooks() {
+      const niche = document.getElementById('nicheSel').value;
+      const data = {
+        study: '🪝 Hook: "90% students yeh ek galti exam form bharte waqt karte hain..."\n🏷️ Tags: #StudyTips #ExamPrep #StudentLife #SwiftKit #CollegeHacks',
+        tech: '🪝 Hook: "Yeh 3 free websites aapka ghanto ka kaam 10 second mein kar dengi!"\n🏷️ Tags: #TechHacks #FreeTools #Productivity #WebTools #AI2026',
+        finance: '🪝 Hook: "Sirf ₹2,000/month SIP se 10 saal mein kitna banega? Live dekho!"\n🏷️ Tags: #PersonalFinance #SIP #MoneyTips #InvestingIndia #EMI',
+        fitness: '🪝 Hook: "Subah ke sirf 15 minute aur poora din high energy—try this!"\n🏷️ Tags: #FitnessIndia #DailyHabits #Discipline #HealthyRoutine'
+      };
+      document.getElementById('hookOut').innerText = data[niche];
+    }
+
+    renderGrid();
+  </script>
+</body>
+</html>

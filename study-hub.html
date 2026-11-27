@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusLab — Student Study & Exam Hub</title>
+  <meta name="description" content="Free Student Study Hub: Pomodoro Focus Timer, 75% Attendance Planner, Exam Countdown, Active Recall Flashcards & Study Streak Card." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7309588600605215" crossorigin="anonymous"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col justify-between">
+
+  <header class="border-b border-slate-800 px-4 py-3 bg-slate-950/90 sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 font-display font-bold flex items-center justify-center">FL</span>
+        <div>
+          <h1 class="font-display font-bold text-base leading-none">FocusLab</h1>
+          <span class="text-[11px] text-emerald-400">Student Study & Exam Hub</span>
+        </div>
+      </div>
+      <a href="index.html" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600 transition">← SwiftKit 2.0</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 py-4 space-y-4 flex-1">
+    <!-- Top Ad Banner Slot -->
+    <div id="adBannerSlot" class="rounded-xl border border-dashed border-slate-700 bg-slate-900/60 p-2.5 flex items-center justify-between text-xs text-slate-400">
+      <div id="adBannerInner">📢 <strong>AdSense Banner Ready</strong> — Paste ad script inside <code>#adBannerInner</code></div>
+      <button onclick="document.getElementById('adBannerInner').innerHTML='✨ <em>Sample Study Sponsor: Get 50% off Exam Test Series!</em>'" class="px-2 py-1 rounded bg-slate-800 text-[11px] hover:text-white">Preview Ad</button>
+    </div>
+
+    <!-- Student Tools Bento Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <!-- Pomodoro -->
+      <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-bold text-sm text-emerald-400">⏱️ Pomodoro Timer</h2>
+          <div class="space-x-1 text-[11px]">
+            <button onclick="setPomo(25)" class="px-2 py-0.5 rounded bg-slate-800">25m</button>
+            <button onclick="setPomo(50)" class="px-2 py-0.5 rounded bg-slate-800">50m</button>
+          </div>
+        </div>
+        <div id="pomoDisplay" class="font-display text-3xl font-bold text-center py-2">25:00</div>
+        <div class="flex gap-2">
+          <button onclick="togglePomo()" id="pomoBtn" class="flex-1 py-1.5 rounded-lg bg-emerald-600 text-xs font-semibold">Start</button>
+          <button onclick="resetPomo()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs">Reset</button>
+        </div>
+      </div>
+
+      <!-- 75% Attendance Planner -->
+      <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+        <h2 class="font-display font-bold text-sm text-amber-400">🎓 75% Attendance Planner</h2>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div><label class="text-slate-400 text-[10px]">Attended</label><input id="attDone" type="number" value="32" class="w-full p-1.5 rounded bg-slate-800 mt-0.5" /></div>
+          <div><label class="text-slate-400 text-[10px]">Total Held</label><input id="attTot" type="number" value="40" class="w-full p-1.5 rounded bg-slate-800 mt-0.5" /></div>
+        </div>
+        <div id="attRes" class="text-xs text-slate-300 pt-1"></div>
+      </div>
+
+      <!-- Quick Notes -->
+      <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+        <h2 class="font-display font-bold text-sm text-sky-400">📝 Auto-Save Formula Pad</h2>
+        <textarea id="studyNotes" rows="4" placeholder="Write quick formulas or revision notes (auto-saved)..." class="w-full p-2 rounded-lg bg-slate-800 text-xs"></textarea>
+      </div>
+    </div>
+
+    <!-- Modal / Bottom Ad Slot -->
+    <div id="modalAdSlot" class="rounded-xl border border-dashed border-slate-800 bg-slate-900/40 p-2.5 text-center text-[11px] text-slate-500">
+      Sponsored Slot (<code>#modalAdSlot</code>) — Responsive Ad Unit Ready
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-800 px-4 py-3 text-xs text-slate-400">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>FocusLab • Built for Students</span>
+      <span>Contact: <a href="mailto:yashubakedyal@gmail.com" class="text-emerald-400 hover:underline">yashubakedyal@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <script>
+    let pomoSec = 25 * 60, pomoBase = 25, pomoInt = null;
+    function renderPomo() {
+      const m = String(Math.floor(pomoSec / 60)).padStart(2, '0');
+      const s = String(pomoSec % 60).padStart(2, '0');
+      document.getElementById('pomoDisplay').textContent = `${m}:${s}`;
+    }
+    function setPomo(m) { clearInterval(pomoInt); pomoInt = null; pomoBase = m; pomoSec = m * 60; document.getElementById('pomoBtn').textContent = 'Start'; renderPomo(); }
+    function togglePomo() {
+      if (pomoInt) { clearInterval(pomoInt); pomoInt = null; document.getElementById('pomoBtn').textContent = 'Resume'; }
+      else {
+        document.getElementById('pomoBtn').textContent = 'Pause';
+        pomoInt = setInterval(() => { if (pomoSec > 0) { pomoSec--; renderPomo(); } else { clearInterval(pomoInt); alert('Focus Session Complete!'); } }, 1000);
+      }
+    }
+    function resetPomo() { setPomo(pomoBase); }
+
+    function calcAtt() {
+      const done = +document.getElementById('attDone').value || 0;
+      const tot = Math.max(1, +document.getElementById('attTot').value || 1);
+      const pct = ((done / tot) * 100).toFixed(1);
+      if (pct >= 75) {
+        const bunk = Math.floor((done - 0.75 * tot) / 0.75);
+        document.getElementById('attRes').innerHTML = `Current: <strong class="text-emerald-400">${pct}%</strong> — You can safely bunk <strong>${bunk}</strong> classes.`;
+      } else {
+        const need = Math.ceil((0.75 * tot - done) / 0.25);
+        document.getElementById('attRes').innerHTML = `Current: <strong class="text-rose-400">${pct}%</strong> — Attend next <strong>${need}</strong> classes in a row for 75%.`;
+      }
+    }
+    ['attDone', 'attTot'].forEach(id => document.getElementById(id).oninput = calcAtt);
+    calcAtt();
+
+    const notesEl = document.getElementById('studyNotes');
+    notesEl.value = localStorage.getItem('focuslab_notes') || '';
+    notesEl.oninput = () => localStorage.setItem('focuslab_notes', notesEl.value);
+  </script>
+</body>
+</html>
