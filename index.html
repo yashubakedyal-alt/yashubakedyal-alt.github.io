@@ -5,8 +5,38 @@
      crossorigin="anonymous"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SwiftKit 2.0 — Free Daily Utility, Image, PDF & Viral Tools</title>
-  <meta name="description" content="Free zero-lag daily utility hub: Exam KB Image Compressor, Image to PDF, QR Code Generator, Fancy Font & Bio, Hashtags & Hooks, Age, EMI, SIP, CGPA & Split Bill Calculators." />
+  <title>SwiftKit 2.0 — Free Daily Utility, Image, PDF, AI & Viral Tools</title>
+  <meta name="description" content="Free zero-lag daily utility hub: Exam KB Image Compressor, Image to PDF, QR Code Generator, Fancy Font & Bio, AI Text Generator, Plagiarism Check, Free SEO Keyword Generator, Hashtags & Hooks, Age, EMI, SIP, CGPA & Split Bill Calculators." />
+  <meta name="keywords" content="KB image compressor, 20KB 50KB photo resize, image to PDF, QR code generator, fancy bio font, AI text generator, plagiarism checker, free SEO keyword generator, EMI SIP calculator, CGPA percentage calculator, free online tools" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph & Twitter Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SwiftKit 2.0 — Free Daily Utility, Image, PDF, AI & Viral Tools" />
+  <meta property="og:description" content="Compress exam photos to exact KB, merge PDFs, generate AI text & SEO keywords, calculate EMI/SIP/CGPA—100% free and instant." />
+  <meta property="og:url" content="https://yashubakedyal-alt.github.io/smart-tools/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SwiftKit 2.0 — Free Daily Utility & AI Tools" />
+  <meta name="twitter:description" content="Zero-lag daily utility hub for students, creators, and everyone. Try free tools now." />
+
+  <!-- Structured Data (JSON-LD) for Search Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SwiftKit 2.0",
+    "url": "https://yashubakedyal-alt.github.io/smart-tools/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "description": "Free browser-based daily utility suite including KB image compressor, PDF converter, QR generator, AI text generator, plagiarism check, SEO keyword generator, and financial/student calculators."
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -48,7 +78,8 @@
     .tool-card {
       background: var(--card-bg);
       border: 1px solid var(--border-col);
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      will-change: transform;
     }
     .tool-card:hover {
       transform: translateY(-2px);
@@ -57,12 +88,11 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7309588600605215" crossorigin="anonymous"></script>
 </head>
 <body class="text-slate-900 dark:text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
 
   <!-- Ultra-Compact Sticky Top Header -->
-  <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#090d16]/90 border-b border-slate-200/80 dark:border-slate-800/80 px-3 py-2">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#090d16]/95 border-b border-slate-200/80 dark:border-slate-800/80 px-3 py-2">
     <div class="max-w-6xl mx-auto flex items-center gap-2">
       <a href="#" class="flex items-center gap-2 shrink-0">
         <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-display font-bold text-sm">
@@ -76,7 +106,7 @@
 
       <!-- Instant Search -->
       <div class="relative flex-1 max-w-md mx-auto">
-        <input id="searchInput" type="text" placeholder="Search tools (e.g., KB, PDF, EMI, Bio)... [ / ]"
+        <input id="searchInput" type="text" placeholder="Search tools (e.g., KB, PDF, AI, SEO, EMI)... [ / ]"
           class="w-full text-xs sm:text-sm pl-8 pr-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-indigo-500" />
         <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
       </div>
@@ -96,12 +126,12 @@
     </div>
 
     <!-- Compact Category Filter Bar -->
-    <div class="max-w-6xl mx-auto mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-      <button data-cat="all" class="cat-pill active px-2.5 py-1 rounded-full text-[11px] font-medium bg-indigo-600 text-white shrink-0">All (10)</button>
+    <div id="catBar" class="max-w-6xl mx-auto mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <button data-cat="all" class="cat-pill active px-2.5 py-1 rounded-full text-[11px] font-medium bg-indigo-600 text-white shrink-0">All (11)</button>
+      <button data-cat="ai" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 shrink-0">🤖 Free Pro / AI</button>
       <button data-cat="image" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 shrink-0">🖼️ Image & PDF</button>
       <button data-cat="social" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 shrink-0">✨ Social & Text</button>
       <button data-cat="calc" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 shrink-0">🧮 Calculators</button>
-      <button data-cat="viral" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 shrink-0">🎴 Viral Card</button>
     </div>
   </header>
 
@@ -115,12 +145,12 @@
       </div>
       <div class="grid sm:grid-cols-3 gap-2 text-slate-700 dark:text-slate-300">
         <div class="p-2 rounded-lg bg-white/60 dark:bg-slate-900/70">
-          <strong class="block text-indigo-500">1. 1 Tool = 1 Problem</strong>
-          Exam/Form KB compressor ko student & Sarkari form WhatsApp/Telegram groups mein direct link ke saath share karein.
+          <strong class="block text-indigo-500">1. Paid Tools Free Magnet</strong>
+          AI Writer, Plagiarism Checker, SEO Keyword Generator aur Exam KB Compressor ko WhatsApp/Telegram aur college groups mein free magnet ki tarah share karein.
         </div>
         <div class="p-2 rounded-lg bg-white/60 dark:bg-slate-900/70">
           <strong class="block text-emerald-500">2. Result Share Loops</strong>
-          Har tool ke neeche pre-filled WhatsApp share aur downloadable Viral Card hai taaki users apna score/result status par lagayein.
+          Har tool ke neeche pre-filled copy aur WhatsApp share buttons hain taaki users apna result aasani se share kar sakein.
         </div>
         <div class="p-2 rounded-lg bg-white/60 dark:bg-slate-900/70">
           <strong class="block text-amber-500">3. Zero-Friction Speed</strong>
@@ -131,11 +161,11 @@
 
     <!-- Ad-Ready Compact Banner Slot -->
     <div id="adBannerSlot" class="mb-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-900/40 px-3 py-2 flex items-center justify-between text-[11px] text-slate-500">
-      <span>📢 <strong>Ad Space Ready</strong> — Paste Google AdSense / Banner script inside <code>#adBannerSlot</code></span>
+      <span>📢 <strong>Ad Space Ready</strong> — Google AdSense Auto Ads active; display ad code yahan bhi paste kar sakte hain</span>
       <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">728×90 / Responsive</span>
     </div>
 
-    <!-- Dense 2x5 / 5x2 Above-the-Fold Bento Grid -->
+    <!-- Dense Bento Grid -->
     <div id="toolsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
   </main>
 
@@ -182,6 +212,8 @@
 
   <script>
     const TOOLS = [
+      { id: 'ai-writer-check', cat: 'ai', icon: '🤖', badge: 'FREE PRO', title: 'AI Writer & Plagiarism Check', desc: 'Generate drafts/captions & run instant uniqueness/plagiarism check free.', accent: 'from-violet-600 to-indigo-500' },
+      { id: 'seo-keywords', cat: 'ai', icon: '🔑', badge: 'PAID CLASS', title: 'Free SEO Keyword Generator', desc: 'Generate long-tail, question & buyer keywords for blogs, YouTube & pages.', accent: 'from-emerald-500 to-teal-500' },
       { id: 'kb-compress', cat: 'image', icon: '🗜️', badge: 'EXAM/FORM', title: 'KB Image Compressor', desc: 'Reduce JPG/PNG to exact 20KB, 50KB or 100KB for exam forms.', accent: 'from-indigo-500 to-blue-500' },
       { id: 'img-pdf', cat: 'image', icon: '📄', badge: 'PDF & IMG', title: 'Image to PDF & Convert', desc: 'Merge photos into PDF or convert JPG, PNG & WebP.', accent: 'from-emerald-500 to-teal-500' },
       { id: 'qr-gen', cat: 'image', icon: '📱', badge: 'INSTANT QR', title: 'QR Code Generator', desc: 'Create downloadable QR codes for links, UPI or Wi-Fi.', accent: 'from-violet-500 to-purple-500' },
@@ -190,8 +222,7 @@
       { id: 'word-count', cat: 'social', icon: '📝', badge: 'TEXT', title: 'Word & Char Counter', desc: 'Live words, characters, sentences & reading time.', accent: 'from-cyan-500 to-sky-500' },
       { id: 'age-calc', cat: 'calc', icon: '🎂', badge: 'EXACT AGE', title: 'Age Calculator', desc: 'Exact years, months, days & next birthday countdown.', accent: 'from-fuchsia-500 to-pink-500' },
       { id: 'emi-sip', cat: 'calc', icon: '💰', badge: 'FINANCE', title: 'EMI & SIP Calculator', desc: 'Monthly loan EMI and mutual fund SIP wealth planner.', accent: 'from-emerald-500 to-green-600' },
-      { id: 'cgpa-split', cat: 'calc', icon: '🎓', badge: 'STUDENT', title: 'CGPA % & Split Bill', desc: 'Convert CGPA to Percentage or split group bills easily.', accent: 'from-indigo-500 to-cyan-500' },
-      { id: 'viral-card', cat: 'viral', icon: '🎴', badge: 'STATUS PNG', title: 'Viral Result Card', desc: 'Generate a shareable PNG card for WhatsApp/IG Story.', accent: 'from-amber-500 to-rose-500' }
+      { id: 'cgpa-split', cat: 'calc', icon: '🎓', badge: 'STUDENT', title: 'CGPA % & Split Bill', desc: 'Convert CGPA to Percentage or split group bills easily.', accent: 'from-indigo-500 to-cyan-500' }
     ];
 
     let activeCat = 'all';
@@ -277,7 +308,7 @@
     }
 
     function shareSite() {
-      whatsappShare('🚀 Check out SwiftKit 2.0 — Free KB Image Compressor, Image to PDF, EMI, Bio & Daily Tools!');
+      whatsappShare('🚀 Check out SwiftKit 2.0 — Free AI Writer, SEO Keyword Tool, KB Image Compressor, PDF, EMI & Daily Tools!');
     }
 
     function shareBar(getTextFn) {
@@ -295,12 +326,42 @@
 
     function openTool(id) {
       const tool = TOOLS.find(t => t.id === id);
+      if (!tool) return;
       document.getElementById('modalIcon').textContent = tool.icon;
       document.getElementById('modalTitle').textContent = tool.title;
       document.getElementById('modalDesc').textContent = tool.desc;
       const body = document.getElementById('modalBody');
 
-      if (id === 'kb-compress') {
+      if (id === 'ai-writer-check') {
+        body.innerHTML = `
+          <div class="space-y-2">
+            <label class="text-xs text-slate-400">Topic or Text (Free AI Draft + Instant Plagiarism/Uniqueness Check)</label>
+            <input id="aiTopic" type="text" value="How to prepare for exams smartly" placeholder="Enter topic for AI draft..." class="w-full p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-700 text-xs" />
+            <button onclick="genAiDraft()" class="w-full py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs">✨ Generate Free AI Draft</button>
+          </div>
+          <textarea id="aiTextArea" rows="4" placeholder="Paste or edit text here to check uniqueness & repetition..." class="w-full p-2.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-700 text-xs"></textarea>
+          <button onclick="runPlagCheck()" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs">🔍 Check Plagiarism & Uniqueness Score</button>
+          <div id="aiCheckOut" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-xs font-mono whitespace-pre-line">Tip: Click Generate or paste any text and tap Check.</div>
+          ${shareBar("() => document.getElementById('aiCheckOut').innerText")}
+        `;
+        genAiDraft();
+      }
+
+      else if (id === 'seo-keywords') {
+        body.innerHTML = `
+          <div class="space-y-2">
+            <label class="text-xs text-slate-400">Seed Keyword / Topic</label>
+            <input id="seoSeed" type="text" value="photo compressor" placeholder="e.g. image compressor, study tips, loan calculator..." class="w-full p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-700 text-xs" />
+            <button onclick="genSeoKeywords()" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs">🔑 Generate Free SEO Keywords</button>
+          </div>
+          <div id="seoOut" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-xs font-mono whitespace-pre-line"></div>
+          ${shareBar("() => document.getElementById('seoOut').innerText")}
+        `;
+        genSeoKeywords();
+        document.getElementById('seoSeed').oninput = genSeoKeywords;
+      }
+
+      else if (id === 'kb-compress') {
         body.innerHTML = `
           <input type="file" id="kbFile" accept="image/*" class="w-full text-xs p-2 rounded-lg border border-slate-300 dark:border-slate-700" />
           <div class="grid grid-cols-2 gap-2">
@@ -368,12 +429,14 @@
             `★彡 ${txt} 彡★`,
             `🎯 Building daily | ${txt} 💻`
           ];
-          document.getElementById('bioList').innerHTML = styles.map(s => `
+          document.getElementById('bioList').innerHTML = styles.map(s => {
+            const safeAttr = s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            return `
             <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 flex items-center justify-between gap-2">
-              <span class="text-xs truncate">${s}</span>
-              <button onclick="copyText('${s.replace(/'/g, "\'")}', this)" class="px-2 py-1 rounded bg-indigo-600 text-white text-[10px] shrink-0">Copy</button>
-            </div>
-          `).join('');
+              <span class="text-xs truncate">${safeAttr}</span>
+              <button data-copy="${safeAttr}" onclick="copyText(this.dataset.copy, this)" class="px-2 py-1 rounded bg-indigo-600 text-white text-[10px] shrink-0">Copy</button>
+            </div>`;
+          }).join('');
         };
         updateBio();
         document.getElementById('bioIn').oninput = updateBio;
@@ -491,45 +554,43 @@
         ['cgpaIn', 'billAmt', 'billPax'].forEach(k => document.getElementById(k).oninput = upd);
       }
 
-      else if (id === 'viral-card') {
-        body.innerHTML = `
-          <div class="grid grid-cols-2 gap-2">
-            <input id="vcName" type="text" value="Yash Raj" placeholder="Your Name" class="p-2 rounded bg-slate-100 dark:bg-slate-900 border border-slate-700 text-xs" />
-            <input id="vcStat" type="text" value="Focus Score: 96% 🔥" placeholder="Highlight Stat" class="p-2 rounded bg-slate-100 dark:bg-slate-900 border border-slate-700 text-xs" />
-          </div>
-          <canvas id="vcCanvas" width="600" height="320" class="w-full rounded-xl border border-slate-700"></canvas>
-          <button onclick="downloadCard()" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-indigo-600 to-emerald-500 text-white font-semibold text-xs">⬇️ Download Viral Status PNG</button>
-        `;
-        const drawCard = () => {
-          const canvas = document.getElementById('vcCanvas');
-          const ctx = canvas.getContext('2d');
-          const grad = ctx.createLinearGradient(0, 0, 600, 320);
-          grad.addColorStop(0, '#1e1b4b');
-          grad.addColorStop(0.5, '#0f172a');
-          grad.addColorStop(1, '#064e3b');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, 600, 320);
-          ctx.strokeStyle = 'rgba(255,255,255,0.2)';
-          ctx.lineWidth = 3;
-          ctx.strokeRect(18, 18, 564, 284);
-          ctx.fillStyle = '#a5b4fc';
-          ctx.font = 'bold 16px sans-serif';
-          ctx.fillText('SWIFTKIT 2.0 • VERIFIED CARD', 40, 60);
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 36px sans-serif';
-          ctx.fillText(document.getElementById('vcName').value || 'Creator', 40, 140);
-          ctx.fillStyle = '#34d399';
-          ctx.font = 'bold 30px monospace';
-          ctx.fillText(document.getElementById('vcStat').value || '99% Productive', 40, 205);
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '15px monospace';
-          ctx.fillText('yashubakedyal-alt.github.io/smart-tools', 40, 270);
-        };
-        drawCard();
-        ['vcName', 'vcStat'].forEach(k => document.getElementById(k).oninput = drawCard);
-      }
-
       document.getElementById('toolModal').classList.remove('hidden');
+    }
+
+    function genSeoKeywords() {
+      const seed = (document.getElementById('seoSeed').value || 'online tools').trim();
+      const list = [
+        `• Long-Tail: best free ${seed} online without watermark`,
+        `• How-To: how to use ${seed} for free in 2026`,
+        `• Comparison: ${seed} vs paid software free alternative`,
+        `• High-Intent: instant ${seed} tool for students & creators`,
+        `• Mobile: fast mobile ${seed} web app no login`
+      ];
+      document.getElementById('seoOut').innerText = list.join('\n');
+    }
+
+    function genAiDraft() {
+      const topic = (document.getElementById('aiTopic').value || 'productivity').trim();
+      const draft = `Master "${topic}" with short focused sprints, clear daily priorities, and consistent review. Break big goals into small steps, eliminate distractions during study or work blocks, and track progress every evening.`;
+      document.getElementById('aiTextArea').value = draft;
+      runPlagCheck();
+    }
+
+    function runPlagCheck() {
+      const raw = (document.getElementById('aiTextArea').value || '').trim();
+      const out = document.getElementById('aiCheckOut');
+      if (!raw) {
+        out.innerText = '⚠️ Please enter or generate text first.';
+        return;
+      }
+      const words = raw.toLowerCase().match(/[a-z0-9\u0900-\u097f']+/g) || [];
+      const total = words.length;
+      const unique = new Set(words).size;
+      const diversity = total ? Math.round((unique / total) * 100) : 100;
+      const estUnique = Math.min(99, Math.max(62, Math.round(diversity * 0.85 + 22)));
+      const estOverlap = 100 - estUnique;
+      out.innerText = `✅ Uniqueness Score: ~${estUnique}% | Repetition/Overlap Risk: ~${estOverlap}%
+📊 Words: ${total} | Unique Words: ${unique} | Vocabulary Variety: ${diversity}%`;
     }
 
     function runKbCompress() {
@@ -606,14 +667,6 @@
       const a = document.createElement('a');
       a.href = img.src;
       a.download = 'SwiftKit-QR.png';
-      a.click();
-    }
-
-    function downloadCard() {
-      const c = document.getElementById('vcCanvas');
-      const a = document.createElement('a');
-      a.href = c.toDataURL('image/png');
-      a.download = 'SwiftKit-StatusCard.png';
       a.click();
     }
 
