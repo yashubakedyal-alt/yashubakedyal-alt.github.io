@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Business Hub — Free Digital Card, QR Menu, Poster &amp; GST Invoice Maker</title>
+  <meta name="description" content="मुफ़्त ऑनलाइन बिज़नेस टूल्स: तुरंत Digital Business Card, QR Menu Catalog, Social Media Poster और UPI QR वाला Invoice/Quotation बनाएँ। तेज़, आसान और बिना लॉगिन।" />
+  <meta name="keywords" content="free invoice maker india, digital business card maker, qr menu generator, social media poster maker, quotation generator hindi, upi qr invoice" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Smart Business Hub — 4-in-1 Free Online Business Tools" />
+  <meta property="og:description" content="बिना किसी भारी सॉफ्टवेयर के डिजिटल विज़िटिंग कार्ड, QR मेनू, प्रमोशनल पोस्टर और UPI बिल/कोटेशन तुरंत बनाएँ।" />
+  <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Smart Business Hub",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "description": "Free online Digital Business Card, QR Menu Catalog, Social Poster and Invoice/Quotation Generator with UPI QR."
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #059669;
+      --danger: #e11d48;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 12px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top right, #2563eb, #0f172a 70%);
+      color: #fff;
+      padding: 22px 20px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .badge-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+      background: #e2e8f0;
+      padding: 6px;
+      border-radius: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--muted);
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .tab-btn:active {
+      transform: scale(0.98);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .tool-section {
+      display: none;
+    }
+
+    .tool-section.active {
+      display: block;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .sec-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .row-4 {
+      display: grid;
+      grid-template-columns: 2.1fr 0.75fr 1fr auto;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-dark { background: var(--primary); color: #fff; }
+    .btn-light { background: #e2e8f0; color: var(--text); }
+    .btn-del { background: #ffe4e6; color: var(--danger); padding: 8px 10px; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .vcard {
+      max-width: 390px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.18);
+    }
+
+    .vcard-top {
+      background: linear-gradient(135deg, #2563eb, #0f172a);
+      color: #fff;
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #fff;
+      color: #0f172a;
+      font-size: 1.55rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .vcard-body {
+      padding: 16px;
+    }
+
+    .srv-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .menu-sheet {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .qr-panel {
+      text-align: center;
+      background: var(--accent-soft);
+      border: 1px dashed #93c5fd;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .qr-panel img {
+      width: 160px;
+      height: 160px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 6px;
+      border: 1px solid var(--border);
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 380px;
+      display: block;
+      margin: 0 auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .caption-preview {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-top: 12px;
+      white-space: pre-line;
+      color: #334155;
+    }
+
+    .inv-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .inv-head {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .tag-doc {
+      background: var(--primary);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+
+    th {
+      background: #f1f5f9;
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-size: 0.78rem;
+    }
+
+    td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .num { text-align: right; }
+
+    .inv-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .sum-box {
+      width: 215px;
+      font-size: 0.85rem;
+      margin-left: auto;
+    }
+
+    .sum-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+    }
+
+    .sum-line.total {
+      border-top: 2px solid var(--primary);
+      margin-top: 5px;
+      padding-top: 6px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .seo-guide {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .seo-guide h2 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .faq-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .faq-item h3 {
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+
+    .faq-item p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .hero, .nav-tabs, .no-print, .seo-guide, .toast { display: none !important; }
+      .workspace { display: block; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      .inv-box { border: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <h1>Smart Business Hub</h1>
+        <p>Digital Card • QR Menu • Social Poster • UPI Invoice &amp; Quotation</p>
+      </div>
+      <span class="badge-pill">⚡ Fast • No Login • Free</span>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Business Tools">
+      <button type="button" class="tab-btn active" data-tab="cardTool">1. Digital Card</button>
+      <button type="button" class="tab-btn" data-tab="qrTool">2. QR Menu</button>
+      <button type="button" class="tab-btn" data-tab="posterTool">3. Promo Poster</button>
+      <button type="button" class="tab-btn" data-tab="invTool">4. Invoice &amp; Bill</button>
+    </nav>
+
+    <main>
+      <section id="cardTool" class="tool-section active">
+        <div class="workspace">
+          <div class="card no-print">
+            <h2>Digital Business Card &amp; WhatsApp Store</h2>
+            <div class="grid-2">
+              <div>
+                <label for="cBiz">बिज़नेस / दुकान का नाम</label>
+                <input type="text" id="cBiz" value="Royal Salon & Studio" />
+              </div>
+              <div>
+                <label for="cTag">कैटेगरी / टैगलाइन</label>
+                <input type="text" id="cTag" value="Unisex Hair, Skin & Makeup" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="cPhone">WhatsApp नंबर (91 सहित)</label>
+                <input type="text" id="cPhone" value="919876543210" />
+              </div>
+              <div>
+                <label for="cAddr">पता / शहर</label>
+                <input type="text" id="cAddr" value="Main Bazaar, Near Bus Stand" />
+              </div>
+            </div>
+            <div>
+              <label for="cColor">कार्ड थीम रंग</label>
+              <input type="color" id="cColor" value="#2563eb" style="height:38px;padding:2px;" />
+            </div>
+
+            <div class="sec-bar">
+              <span>सर्विस / प्रोडक्ट रेट लिस्ट</span>
+              <button type="button" class="btn btn-primary" id="cAddBtn" style="padding:5px 10px;font-size:0.78rem;">+ जोड़ें</button>
+            </div>
+            <div id="cItemsWrap"></div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-green" id="cShareBtn">WhatsApp पर शेयर करें</button>
+              <button type="button" class="btn btn-dark" onclick="window.print()">प्रिंट / PDF</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="vcard">
+              <div class="vcard-top" id="cvBanner">
+                <div class="avatar" id="cvAvatar">R</div>
+                <h3 id="cvBiz" style="font-size:1.25rem;">Royal Salon &amp; Studio</h3>
+                <p id="cvTag" style="font-size:0.84rem;opacity:0.9;">Unisex Hair, Skin &amp; Makeup</p>
+                <p id="cvAddr" style="font-size:0.8rem;margin-top:6px;opacity:0.85;">📍 Main Bazaar, Near Bus Stand</p>
+              </div>
+              <div class="vcard-body">
+                <div style="font-weight:700;font-size:0.88rem;margin-bottom:8px;">हमारी सेवाएं:</div>
+                <div id="cvList"></div>
+                <a id="cvWaDirect" href="#" target="_blank" rel="noopener" class="btn btn-green" style="width:100%;text-decoration:none;margin-top:8px;">
+                  WhatsApp पर बुक / ऑर्डर करें
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="qrTool" class="tool-section">
+        <div class="workspace">
+          <div class="card no-print">
+            <h2>QR Menu &amp; Digital Rate Card</h2>
+            <div class="grid-2">
+              <div>
+                <label for="mShop">दुकान / रेस्टोरेंट नाम</label>
+                <input type="text" id="mShop" value="Spice Villa Cafe" />
+              </div>
+              <div>
+                <label for="mPhone">WhatsApp नंबर</label>
+                <input type="text" id="mPhone" value="919876543210" />
+              </div>
+            </div>
+            <div>
+              <label for="mUrl">QR स्कैन लिंक (वेबसाइट या WhatsApp लिंक)</label>
+              <input type="text" id="mUrl" value="https://wa.me/919876543210?text=Hello%20Menu%20Order" />
+            </div>
+
+            <div class="sec-bar">
+              <span>मेनू आइटम और कीमत</span>
+              <button type="button" class="btn btn-primary" id="mAddBtn" style="padding:5px 10px;font-size:0.78rem;">+ आइटम</button>
+            </div>
+            <div id="mItemsWrap"></div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-dark" onclick="window.print()">QR पोस्टर प्रिंट करें</button>
+              <button type="button" class="btn btn-green" id="mCopyMenuBtn">मेनू कॉपी करें</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="menu-sheet">
+              <div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:12px;">
+                <h3 id="mvShop" style="font-size:1.3rem;">Spice Villa Cafe</h3>
+                <p style="font-size:0.82rem;color:var(--muted);">डिजिटल रेट कार्ड</p>
+              </div>
+              <div id="mvList"></div>
+              <div class="qr-panel">
+                <div style="font-weight:700;font-size:0.86rem;margin-bottom:6px;">स्कैन करें और ऑर्डर करें</div>
+                <img id="mvQrImg" alt="Scan QR Code" loading="lazy" />
+                <div id="mvPhoneTxt" style="font-size:0.8rem;color:var(--muted);margin-top:6px;">WhatsApp: +91 9876543210</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="posterTool" class="tool-section">
+        <div class="workspace">
+          <div class="card no-print">
+            <h2>Social Media Offer Poster &amp; Caption</h2>
+            <div class="grid-2">
+              <div>
+                <label for="pBrand">ब्रांड / दुकान का नाम</label>
+                <input type="text" id="pBrand" value="Urban Mart" />
+              </div>
+              <div>
+                <label for="pTheme">पोस्टर थीम</label>
+                <select id="pTheme">
+                  <option value="royal">Royal Blue &amp; Gold</option>
+                  <option value="festive">Festive Red &amp; Orange</option>
+                  <option value="fresh">Fresh Green &amp; Dark</option>
+                  <option value="dark">Premium Black &amp; Cyan</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="pHead">मुख्य ऑफर हेडलाइन</label>
+              <input type="text" id="pHead" value="MEGA WEEKEND SALE" />
+            </div>
+            <div class="grid-2" style="margin-top:8px;">
+              <div>
+                <label for="pSub">डिस्काउंट / सब-हेडिंग</label>
+                <input type="text" id="pSub" value="FLAT 30% OFF ON ALL ITEMS" />
+              </div>
+              <div>
+                <label for="pContact">संपर्क नंबर / पता</label>
+                <input type="text" id="pContact" value="Call / WhatsApp: 98765-43210" />
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="pDownloadBtn">Poster डाउनलोड (PNG)</button>
+              <button type="button" class="btn btn-green" id="pCopyCapBtn">Caption कॉपी करें</button>
+            </div>
+
+            <div class="caption-preview" id="pCaptionOut"></div>
+          </div>
+
+          <div class="card" style="display:flex;justify-content:center;align-items:center;">
+            <canvas id="posterCanvas" width="800" height="800"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section id="invTool" class="tool-section">
+        <div class="workspace">
+          <div class="card no-print">
+            <h2>Instant Invoice &amp; Quotation Maker</h2>
+            <div class="grid-2">
+              <div>
+                <label for="docType">डॉक्यूमेंट टाइप</label>
+                <select id="docType">
+                  <option value="INVOICE">INVOICE (बिल)</option>
+                  <option value="QUOTATION">QUOTATION (कोटेशन)</option>
+                  <option value="ESTIMATE">ESTIMATE (अनुमान)</option>
+                </select>
+              </div>
+              <div>
+                <label for="docNo">बिल नंबर</label>
+                <input type="text" id="docNo" value="INV-101" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="bizName">आपकी दुकान का नाम</label>
+                <input type="text" id="bizName" value="Smart Enterprise" />
+              </div>
+              <div>
+                <label for="bizPhone">आपका मोबाइल</label>
+                <input type="text" id="bizPhone" value="9876543210" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="bizAddr">पता</label>
+                <input type="text" id="bizAddr" value="Main Market" />
+              </div>
+              <div>
+                <label for="bizUpi">UPI ID (पेमेंट QR के लिए)</label>
+                <input type="text" id="bizUpi" placeholder="example@upi" value="shop@upi" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="custName">ग्राहक का नाम</label>
+                <input type="text" id="custName" value="राहुल कुमार" />
+              </div>
+              <div>
+                <label for="custPhone">ग्राहक का मोबाइल</label>
+                <input type="text" id="custPhone" value="9811122233" />
+              </div>
+            </div>
+
+            <div class="sec-bar">
+              <span>आइटम / सर्विस लिस्ट</span>
+              <button type="button" class="btn btn-primary" id="addItemBtn" style="padding:5px 10px;font-size:0.78rem;">+ आइटम</button>
+            </div>
+            <div id="itemsContainer"></div>
+
+            <div class="grid-2">
+              <div>
+                <label for="discount">डिस्काउंट (₹)</label>
+                <input type="number" id="discount" min="0" value="0" />
+              </div>
+              <div>
+                <label for="taxRate">GST / टैक्स (%)</label>
+                <input type="number" id="taxRate" min="0" max="50" step="0.5" value="0" />
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-dark" onclick="window.print()">PDF डाउनलोड / प्रिंट</button>
+              <button type="button" class="btn btn-green" id="waShareBtn">WhatsApp पर भेजें</button>
+              <button type="button" class="btn btn-light" id="clearBtn">नया बिल</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="inv-box">
+              <div class="inv-head">
+                <div>
+                  <div style="font-size:1.2rem;font-weight:800;" id="pBizName">Smart Enterprise</div>
+                  <div style="font-size:0.8rem;color:var(--muted);" id="pBizPhone">9876543210</div>
+                  <div style="font-size:0.8rem;color:var(--muted);" id="pBizAddr">Main Market</div>
+                </div>
+                <div style="text-align:right;font-size:0.82rem;">
+                  <div class="tag-doc" id="pDocType">INVOICE</div>
+                  <div><strong>No:</strong> <span id="pDocNo">INV-101</span></div>
+                  <div><strong>दिनांक:</strong> <span id="pDate"></span></div>
+                </div>
+              </div>
+
+              <div style="background:#f8fafc;padding:8px 10px;border-radius:8px;margin-bottom:10px;font-size:0.85rem;">
+                <strong>ग्राहक:</strong> <span id="pCustName">राहुल कुमार</span>
+                <span id="pCustPhoneWrap"> | <strong>मोबाइल:</strong> <span id="pCustPhone">9811122233</span></span>
+              </div>
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>विवरण</th>
+                    <th class="num">मात्रा</th>
+                    <th class="num">रेट</th>
+                    <th class="num">कुल</th>
+                  </tr>
+                </thead>
+                <tbody id="pItemsBody"></tbody>
+              </table>
+
+              <div class="inv-foot">
+                <div id="upiQrWrap" style="text-align:center;">
+                  <img id="upiQrImg" alt="UPI Payment QR" style="width:94px;height:94px;border:1px solid #cbd5e1;border-radius:8px;padding:3px;" />
+                  <div style="font-size:0.72rem;color:var(--muted);" id="upiQrText">Scan to Pay</div>
+                </div>
+                <div class="sum-box">
+                  <div class="sum-line"><span>सब-टोटल:</span><span id="pSubTotal">₹0</span></div>
+                  <div class="sum-line" id="pDiscRow" style="display:none;"><span>डिस्काउंट:</span><span id="pDiscount">-₹0</span></div>
+                  <div class="sum-line" id="pTaxRow" style="display:none;"><span>टैक्स (<span id="pTaxLabel">0</span>%):</span><span id="pTaxAmt">₹0</span></div>
+                  <div class="sum-line total"><span>कुल देय राशि:</span><span id="pGrandTotal">₹0</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="seo-guide" aria-label="About Smart Business Hub">
+      <h2>छोटे बिज़नेस और दुकानदारों के लिए मुफ़्त डिजिटल टूल्स</h2>
+      <p style="font-size:0.88rem;color:var(--muted);">
+        Smart Business Hub बिना किसी ऐप डाउनलोड या भारी सब्सक्रिप्शन के सीधे आपके मोबाइल और कंप्यूटर ब्राउज़र में काम करता है। आप यहाँ से डिजिटल विज़िटिंग कार्ड, रेस्टोरेंट या दुकान के लिए QR रेट कार्ड, सोशल मीडिया ऑफर पोस्टर और UPI QR कोड वाला बिल या कोटेशन कुछ ही सेकंड में तैयार कर सकते हैं।
+      </p>
+      <div class="faq-grid">
+        <article class="faq-item">
+          <h3>1. क्या यह पूरी तरह मुफ़्त है?</h3>
+          <p>हाँ, सभी चारों टूल्स सीधे ब्राउज़र में बिना लॉगिन और बिना किसी छिपे शुल्क के काम करते हैं।</p>
+        </article>
+        <article class="faq-item">
+          <h3>2. बिल में UPI QR कोड कैसे काम करता है?</h3>
+          <p>अपनी सही UPI ID डालते ही कुल राशि के हिसाब से ऑटोमैटिक पेमेंट QR बन जाता है जिसे ग्राहक किसी भी UPI ऐप से स्कैन कर सकता है।</p>
+        </article>
+        <article class="faq-item">
+          <h3>3. क्या डेटा सुरक्षित रहता है?</h3>
+          <p>आपकी दुकान का नाम और UPI ID केवल आपके अपने ब्राउज़र की लोकल मेमोरी में सेव रहता है ताकि अगली बार दोबारा न लिखना पड़े।</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toastBox">कॉपी हो गया!</div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $("toastBox");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function debounce(fn, wait = 280) {
+      let timer;
+      return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), wait);
+      };
+    }
+
+    function fmtINR(v) {
+      return "₹" + Number(v || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tool-section").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        $(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    let cardServices = [
+      { name: "Haircut & Styling", price: 199 },
+      { name: "Gold Facial Package", price: 799 },
+      { name: "Party Makeup", price: 1499 }
+    ];
+
+    function renderCardRows() {
+      const wrap = $("cItemsWrap");
+      wrap.innerHTML = cardServices.map((s, idx) => `
+        <div class="row-3">
+          <input type="text" value="${s.name.replace(/"/g, "&quot;")}" data-i="${idx}" data-f="name" placeholder="सर्विस नाम" />
+          <input type="number" value="${s.price}" data-i="${idx}" data-f="price" placeholder="रेट" />
+          <button type="button" class="btn btn-del" data-del="${idx}" aria-label="Remove">✕</button>
+        </div>
+      `).join("");
+    }
+
+    $("cItemsWrap").addEventListener("input", (e) => {
+      const i = e.target.dataset.i;
+      if (i === undefined) return;
+      const f = e.target.dataset.f;
+      cardServices[i][f] = f === "name" ? e.target.value : parseFloat(e.target.value) || 0;
+      updateCardPreview();
+    });
+
+    $("cItemsWrap").addEventListener("click", (e) => {
+      const del = e.target.dataset.del;
+      if (del !== undefined && cardServices.length > 1) {
+        cardServices.splice(Number(del), 1);
+        renderCardRows();
+        updateCardPreview();
+      }
+    });
+
+    function updateCardPreview() {
+      const biz = $("cBiz").value || "Business Name";
+      const tag = $("cTag").value;
+      const addr = $("cAddr").value;
+      const phone = $("cPhone").value.replace(/\D/g, "");
+      const color = $("cColor").value;
+
+      $("cvAvatar").textContent = biz.trim().charAt(0).toUpperCase() || "B";
+      $("cvBiz").textContent = biz;
+      $("cvTag").textContent = tag;
+      $("cvAddr").textContent = addr ? "📍 " + addr : "";
+      $("cvBanner").style.background = `linear-gradient(135deg, ${color}, #0f172a)`;
+
+      $("cvList").innerHTML = cardServices.map((s) => {
+        const msg = encodeURIComponent(`नमस्ते ${biz}, मुझे "${s.name}" (${fmtINR(s.price)}) की बुकिंग/जानकारी चाहिए।`);
+        return `
+          <div class="srv-pill">
+            <span><strong>${s.name || "-"}</strong><br><small style="color:#059669;font-weight:700;">${fmtINR(s.price)}</small></span>
+            <a href="https://wa.me/${phone}?text=${msg}" target="_blank" rel="noopener" class="btn btn-primary" style="padding:5px 10px;font-size:0.78rem;text-decoration:none;">Book</a>
+          </div>
+        `;
+      }).join("");
+
+      $("cvWaDirect").href = `https://wa.me/${phone}?text=${encodeURIComponent("नमस्ते " + biz + ", मुझे आपकी सेवाओं के बारे में जानना है।")}`;
+    }
+
+    $("cAddBtn").addEventListener("click", () => {
+      cardServices.push({ name: "नई सर्विस", price: 299 });
+      renderCardRows();
+      updateCardPreview();
+    });
+
+    $("cShareBtn").addEventListener("click", () => {
+      const biz = $("cBiz").value;
+      const tag = $("cTag").value;
+      const addr = $("cAddr").value;
+      const phone = $("cPhone").value;
+      let text = `*${biz}*\n${tag}\n📍 ${addr}\n📞 ${phone}\n\n*हमारी सेवाएं:*\n`;
+      cardServices.forEach((s, i) => { text += `${i + 1}. ${s.name} — ${fmtINR(s.price)}\n`; });
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    });
+
+    ["cBiz", "cTag", "cPhone", "cAddr", "cColor"].forEach((id) => $(id).addEventListener("input", updateCardPreview));
+
+    let menuItems = [
+      { name: "Paneer Tikka Pizza", price: 249 },
+      { name: "Cold Coffee with Ice Cream", price: 119 },
+      { name: "Veg Grilled Sandwich", price: 99 }
+    ];
+    let lastMenuQr = "";
+
+    function renderMenuRows() {
+      $("mItemsWrap").innerHTML = menuItems.map((m, idx) => `
+        <div class="row-3">
+          <input type="text" value="${m.name.replace(/"/g, "&quot;")}" data-i="${idx}" data-f="name" />
+          <input type="number" value="${m.price}" data-i="${idx}" data-f="price" />
+          <button type="button" class="btn btn-del" data-del="${idx}" aria-label="Remove">✕</button>
+        </div>
+      `).join("");
+    }
+
+    $("mItemsWrap").addEventListener("input", (e) => {
+      const i = e.target.dataset.i;
+      if (i === undefined) return;
+      const f = e.target.dataset.f;
+      menuItems[i][f] = f === "name" ? e.target.value : parseFloat(e.target.value) || 0;
+      updateMenuPreview();
+    });
+
+    $("mItemsWrap").addEventListener("click", (e) => {
+      const del = e.target.dataset.del;
+      if (del !== undefined && menuItems.length > 1) {
+        menuItems.splice(Number(del), 1);
+        renderMenuRows();
+        updateMenuPreview();
+      }
+    });
+
+    const updateMenuQrDebounced = debounce((url) => {
+      if (url === lastMenuQr) return;
+      lastMenuQr = url;
+      $("mvQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}`;
+    }, 350);
+
+    function updateMenuPreview() {
+      const shop = $("mShop").value || "Shop Menu";
+      const phone = $("mPhone").value;
+      const url = $("mUrl").value.trim() || `https://wa.me/${phone.replace(/\D/g, "")}`;
+
+      $("mvShop").textContent = shop;
+      $("mvPhoneTxt").textContent = "WhatsApp Order: " + phone;
+      updateMenuQrDebounced(url);
+
+      $("mvList").innerHTML = menuItems.map((m) => `
+        <div class="srv-pill"><span>${m.name || "-"}</span><strong>${fmtINR(m.price)}</strong></div>
+      `).join("");
+    }
+
+    $("mAddBtn").addEventListener("click", () => {
+      menuItems.push({ name: "नया आइटम", price: 149 });
+      renderMenuRows();
+      updateMenuPreview();
+    });
+
+    $("mCopyMenuBtn").addEventListener("click", () => {
+      const shop = $("mShop").value;
+      let txt = `*${shop} — RATE LIST*\n------------------\n`;
+      menuItems.forEach((m, i) => { txt += `${i + 1}. ${m.name} : ${fmtINR(m.price)}\n`; });
+      navigator.clipboard?.writeText(txt);
+      showToast("मेनू लिस्ट कॉपी हो गई!");
+    });
+
+    ["mShop", "mPhone", "mUrl"].forEach((id) => $(id).addEventListener("input", updateMenuPreview));
+
+    function drawPoster() {
+      const canvas = $("posterCanvas");
+      const ctx = canvas.getContext("2d");
+      const brand = $("pBrand").value || "BRAND NAME";
+      const head = $("pHead").value || "SPECIAL OFFER";
+      const sub = $("pSub").value || "LIMITED TIME DEAL";
+      const contact = $("pContact").value || "";
+      const theme = $("pTheme").value;
+
+      const palettes = {
+        royal: { bg1: "#0f172a", bg2: "#1d4ed8", badge: "#facc15", badgeTxt: "#0f172a" },
+        festive: { bg1: "#7f1d1d", bg2: "#ea580c", badge: "#fef08a", badgeTxt: "#7f1d1d" },
+        fresh: { bg1: "#064e3b", bg2: "#059669", badge: "#ffffff", badgeTxt: "#064e3b" },
+        dark: { bg1: "#09090b", bg2: "#18181b", badge: "#22d3ee", badgeTxt: "#09090b" }
+      };
+      const pal = palettes[theme] || palettes.royal;
+
+      const grad = ctx.createLinearGradient(0, 0, 800, 800);
+      grad.addColorStop(0, pal.bg1);
+      grad.addColorStop(1, pal.bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 800, 800);
+
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(36, 36, 728, 728);
+
+      ctx.fillStyle = "rgba(255,255,255,0.14)";
+      ctx.fillRect(190, 85, 420, 56);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 30px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(brand.toUpperCase(), 400, 123);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 64px sans-serif";
+      const words = head.toUpperCase().split(" ");
+      let line = "";
+      let y = 305;
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + " ";
+        if (ctx.measureText(test).width > 650 && i > 0) {
+          ctx.fillText(line.trim(), 400, y);
+          line = words[i] + " ";
+          y += 76;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line.trim(), 400, y);
+
+      ctx.fillStyle = pal.badge;
+      ctx.fillRect(110, 465, 580, 88);
+      ctx.fillStyle = pal.badgeTxt;
+      ctx.font = "bold 33px sans-serif";
+      ctx.fillText(sub, 400, 520);
+
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.font = "600 28px sans-serif";
+      ctx.fillText(contact, 400, 690);
+
+      $("pCaptionOut").textContent = `🔥 ${head} — ${brand} पर!\n✨ ${sub}\n\nआज ही ऑर्डर या विज़िट करें!\n📞 ${contact}\n\n#Offer #Sale #LocalBusiness #BestDeal #IndiaBusiness #Trending`;
+    }
+
+    const drawPosterFast = () => requestAnimationFrame(drawPoster);
+
+    $("pDownloadBtn").addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = "promo-poster.png";
+      link.href = $("posterCanvas").toDataURL("image/png");
+      link.click();
+      showToast("Poster डाउनलोड शुरू हो गया!");
+    });
+
+    $("pCopyCapBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText($("pCaptionOut").textContent);
+      showToast("कैप्शन कॉपी हो गया!");
+    });
+
+    ["pBrand", "pTheme", "pHead", "pSub", "pContact"].forEach((id) => $(id).addEventListener("input", drawPosterFast));
+
+    let invItems = [
+      { name: "वेबसाइट / डिजिटल कार्ड सेटअप", qty: 1, price: 499 },
+      { name: "कस्टम QR पोस्टर डिज़ाइन", qty: 2, price: 150 }
+    ];
+    let lastUpiUri = "";
+
+    const todayStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    $("pDate").textContent = todayStr;
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("smart_hub_biz") || "null");
+      if (saved) {
+        if (saved.bizName) $("bizName").value = saved.bizName;
+        if (saved.bizPhone) $("bizPhone").value = saved.bizPhone;
+        if (saved.bizAddr) $("bizAddr").value = saved.bizAddr;
+        if (saved.bizUpi) $("bizUpi").value = saved.bizUpi;
+      }
+    } catch (_) {}
+
+    function renderInvRows() {
+      $("itemsContainer").innerHTML = invItems.map((it, idx) => `
+        <div class="row-4">
+          <input type="text" placeholder="आइटम नाम" value="${it.name.replace(/"/g, "&quot;")}" data-idx="${idx}" data-field="name" />
+          <input type="number" min="1" placeholder="Qty" value="${it.qty}" data-idx="${idx}" data-field="qty" />
+          <input type="number" min="0" placeholder="Rate" value="${it.price}" data-idx="${idx}" data-field="price" />
+          <button type="button" class="btn btn-del" data-del="${idx}" aria-label="Remove">✕</button>
+        </div>
+      `).join("");
+    }
+
+    $("itemsContainer").addEventListener("input", (e) => {
+      const idx = e.target.dataset.idx;
+      if (idx === undefined) return;
+      const field = e.target.dataset.field;
+      invItems[idx][field] = field === "name" ? e.target.value : parseFloat(e.target.value) || 0;
+      updateInvPreview();
+    });
+
+    $("itemsContainer").addEventListener("click", (e) => {
+      const del = e.target.dataset.del;
+      if (del !== undefined && invItems.length > 1) {
+        invItems.splice(Number(del), 1);
+        renderInvRows();
+        updateInvPreview();
+      }
+    });
+
+    const updateUpiQrDebounced = debounce((upiUri) => {
+      if (upiUri === lastUpiUri) return;
+      lastUpiUri = upiUri;
+      $("upiQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(upiUri)}`;
+    }, 350);
+
+    function updateInvPreview() {
+      const bizName = $("bizName").value || "Business Name";
+      const bizPhone = $("bizPhone").value;
+      const bizAddr = $("bizAddr").value;
+      const bizUpi = $("bizUpi").value.trim();
+
+      try {
+        localStorage.setItem("smart_hub_biz", JSON.stringify({ bizName, bizPhone, bizAddr, bizUpi }));
+      } catch (_) {}
+
+      $("pDocType").textContent = $("docType").value;
+      $("pDocNo").textContent = $("docNo").value || "-";
+      $("pBizName").textContent = bizName;
+      $("pBizPhone").textContent = bizPhone;
+      $("pBizAddr").textContent = bizAddr;
+      $("pCustName").textContent = $("custName").value || "Customer";
+
+      const custPhone = $("custPhone").value.trim();
+      $("pCustPhone").textContent = custPhone;
+      $("pCustPhoneWrap").style.display = custPhone ? "inline" : "none";
+
+      let subTotal = 0;
+      $("pItemsBody").innerHTML = invItems.map((it) => {
+        const line = (it.qty || 0) * (it.price || 0);
+        subTotal += line;
+        return `
+          <tr>
+            <td>${it.name || "-"}</td>
+            <td class="num">${it.qty || 0}</td>
+            <td class="num">${fmtINR(it.price)}</td>
+            <td class="num">${fmtINR(line)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const discount = Math.max(0, parseFloat($("discount").value) || 0);
+      const taxRate = Math.max(0, parseFloat($("taxRate").value) || 0);
+      const taxable = Math.max(0, subTotal - discount);
+      const taxAmt = (taxable * taxRate) / 100;
+      const grandTotal = taxable + taxAmt;
+
+      $("pSubTotal").textContent = fmtINR(subTotal);
+      $("pDiscRow").style.display = discount > 0 ? "flex" : "none";
+      $("pDiscount").textContent = "-" + fmtINR(discount);
+      $("pTaxRow").style.display = taxRate > 0 ? "flex" : "none";
+      $("pTaxLabel").textContent = taxRate;
+      $("pTaxAmt").textContent = fmtINR(taxAmt);
+      $("pGrandTotal").textContent = fmtINR(grandTotal);
+
+      if (bizUpi) {
+        $("upiQrWrap").style.display = "block";
+        const upiUri = `upi://pay?pa=${encodeURIComponent(bizUpi)}&pn=${encodeURIComponent(bizName)}&am=${grandTotal.toFixed(2)}&cu=INR`;
+        updateUpiQrDebounced(upiUri);
+        $("upiQrText").textContent = "UPI: " + bizUpi;
+      } else {
+        $("upiQrWrap").style.display = "none";
+      }
+    }
+
+    $("addItemBtn").addEventListener("click", () => {
+      invItems.push({ name: "", qty: 1, price: 0 });
+      renderInvRows();
+      updateInvPreview();
+    });
+
+    $("clearBtn").addEventListener("click", () => {
+      invItems = [{ name: "", qty: 1, price: 0 }];
+      $("custName").value = "";
+      $("custPhone").value = "";
+      $("discount").value = 0;
+      $("taxRate").value = 0;
+      renderInvRows();
+      updateInvPreview();
+      showToast("नया बिल तैयार है!");
+    });
+
+    $("waShareBtn").addEventListener("click", () => {
+      const docType = $("docType").value;
+      const docNo = $("docNo").value;
+      const bizName = $("bizName").value;
+      const custName = $("custName").value;
+      const total = $("pGrandTotal").textContent;
+      const rawPhone = $("custPhone").value.replace(/\D/g, "");
+
+      let lines = `*${docType} (${docNo})*\n*${bizName}*\nग्राहक: ${custName}\nदिनांक: ${todayStr}\n------------------\n`;
+      invItems.forEach((it, i) => {
+        if (it.name) lines += `${i + 1}. ${it.name} (${it.qty} x ₹${it.price}) = ₹${it.qty * it.price}\n`;
+      });
+      lines += `------------------\n*कुल राशि: ${total}*`;
+
+      const phoneParam = rawPhone.length === 10 ? "91" + rawPhone : rawPhone;
+      const url = phoneParam ? `https://wa.me/${phoneParam}?text=${encodeURIComponent(lines)}` : `https://wa.me/?text=${encodeURIComponent(lines)}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    ["docType", "docNo", "bizName", "bizPhone", "bizAddr", "bizUpi", "custName", "custPhone", "discount", "taxRate"].forEach((id) => {
+      $(id).addEventListener("input", updateInvPreview);
+    });
+
+    renderCardRows();
+    updateCardPreview();
+    renderMenuRows();
+    updateMenuPreview();
+    drawPoster();
+    renderInvRows();
+    updateInvPreview();
+  </script>
+</body>
+</html>
